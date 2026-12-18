@@ -1,0 +1,61 @@
+﻿id,type,baseline_accuracy,baseline_faithfulness,baseline_recall_at5,error_layer,reason
+q001,fact,2,1,0,none,答对；recall@5=0，但 p106_t01 同页表块含同一答案（source 标注为正文块）。
+q002,fact,2,1,1,none,答对。
+q003,fact,2,1,1,none,答对。
+q004,fact,2,1,1,none,答对。
+q005,fact,2,1,0,generation,"生成：answer 2,256 字、反复自我推翻，最终把「千元」写成「万元」；judge 仍判 accuracy=2 / faithfulness=1（评分噪声）。"
+q006,fact,2,1,1,none,答对。
+q007,fact,0,0,1,none,非链路错误：模型答案完整正确；参考答案被切分边界截断为「因转移金融资产」，judge 判 0。
+q008,fact,2,1,1,none,答对。
+q009,fact,2,1,0,retrieval,source 表块 600276_2025_p039_t01_2 未进 top5；模型答「文档未提及」。judge 误判为 2，实际是检索失败。
+q010,fact,0,0,0,retrieval,"source 表块 300750_2022_p027_c001 未进 top5；模型用 p167 的「本期增加」956,635.58 代替 1,010,344.52。"
+q011,fact,2,1,1,none,答对。
+q012,fact,2,1,1,none,答对。
+q013,fact,2,1,1,none,答对。
+q014,fact,0,1,0,retrieval,source 文本块 000333_2024_p036_c001 未进 top5；模型只看到「授权专利」而非「申请专利」。
+q015,fact,2,1,1,none,答对。
+q016,fact,2,1,1,none,答对。
+q017,fact,0,1,1,none,非链路错误：source 明确写 2021年6月29日收到受理通知，模型答对；参考答案 2021年7月1日是披露日。
+q018,fact,2,1,1,none,答对。
+q019,fact,2,1,1,none,答对。
+q020,fact,2,1,1,none,答对。
+q021,fact,2,1,1,none,答对。
+q022,fact,2,1,0,none,答对；recall@5=0，但 p108_c001 正文含同一电话号码。
+q023,fact,2,1,0,none,答对；source 未命中，但模型用同公司其他表块和会计准则答出「成本法」。
+q024,fact,0,1,0,retrieval,source 表块 601899_2024_p089_t01_2 未进 top5；只召回段首说明文字。
+q025,fact,2,1,1,none,答对。
+q026,synthesis,0,1,1,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q027,synthesis,0,1,0,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q028,synthesis,0,1,0,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q029,synthesis,0,1,0,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q030,synthesis,0,1,0,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q031,synthesis,0,1,0,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q032,synthesis,0,1,0,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q033,synthesis,0,1,0,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q034,synthesis,0,1,0,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q035,synthesis,0,1,0,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q036,synthesis,0,1,1,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q037,synthesis,0,1,0,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q038,synthesis,0,1,0,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q039,synthesis,0,1,0,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q040,synthesis,0,1,0,retrieval,对比题：两个年份的 source 表只召回了一个年份（基线过滤只取第一个年份），另一年缺失，模型答「文档未提及」。
+q041,longtail,2,1,1,none,答对。
+q042,longtail,2,1,1,none,答对。
+q043,longtail,0,0,1,parsing,解析：source 表块进了 top1，但它是上一页表的续表，原块缺表头（表头在 300750_2023_p188_t05），模型无法判断各列含义。
+q044,longtail,2,1,0,none,"答对；recall@5=0，但 p035_c003 正文含 2,462,399。"
+q045,longtail,0,1,0,retrieval,source 表块 600276_2024_p188_t01 未进 top5；只召回前五名客户合计。
+q046,longtail,2,1,1,none,答对。
+q047,longtail,2,1,0,none,"答对；recall@5=0，但 p087_c001 正文含 4,457,064,160.16。"
+q048,longtail,0,1,1,none,非链路错误：题干问「应收账款」，source 表 600519_2022_p087_t04 实际是「债权投资」；模型拒答正确，金标口径错。
+q049,longtail,2,1,1,none,答对。
+q050,longtail,2,1,1,none,答对。
+q051,boundary,2,1,,none,答对。
+q052,boundary,2,1,,none,答对。
+q053,boundary,2,1,,none,答对。
+q054,boundary,2,1,,none,答对。
+q055,boundary,2,1,,none,答对。
+q056,boundary,2,1,,none,答对。
+q057,boundary,2,1,,none,答对。
+q058,boundary,2,1,,none,答对。
+q059,boundary,2,1,,none,答对。
+q060,boundary,2,1,,none,答对。

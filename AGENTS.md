@@ -19,12 +19,13 @@
 ## 三、当前进度（做完一步就更新这里）
 
 - W0 ✅ 50 份年报在 `data/raw/`（10 家 × 2021–2025，脚本 `tools/fetch_reports.py` 可复现）
-- W1 ✅ 30,150 个 chunk，`data/processed/chunks.jsonl`，向量在 `vector_store/`
-- W1 补充 🟡 表格已重建：9,349 页 / 15,796 张表 / 211,780 行，在 `data/processed/tables/`（find_tables 13,967 + 坐标重建 1,829）。**尚未合并进 chunk，碎片行 12% 待清洗**
+- W1 ✅ **50,912 个 chunk**（正文 30,150 + 表格 20,762），`data/processed/chunks.jsonl`（`chunk_report.json` 为准），向量在 `vector_store/`
+- W1 补充 ✅ 表格已重建并合并进 chunk：9,349 页 / 15,796 张表 / 211,780 行（find_tables 13,967 + 坐标重建 1,829）；仍有碎片表格问题
 - W2 ✅ 评测集 60 条（事实 25 / 综合 15 / 长尾 10 / 边界 10，人工 20 条），在 `data/eval_set.jsonl`
 - W3 ✅ 评测体系：`src/evaluate.py` 已跑完 60 条，基线在 `outputs/metrics.json`（准确率 61.7% / 召回@5 52% / 幻觉 5% / 拒答 100%），人工评一致率 94.6%，已打 tag `w3-eval`
-- W4 ⬜ 归因与改进 ← **下一步，该换窗口 4**
-- 卡点：Git 已装，GitHub 私库还没建（还没 push）
+- W4 ✅ 归因与改进：60 条 `error_layer` = retrieval 20 / generation 1 / parsing 1 / missing_kb 0 / none 38；改后 准确率 **75.0%** / 召回@5 **74.0%** / 幻觉 **15.0%** / P95 **1861.7ms**；产物 `outputs/w4/`
+- W5 ✅ 作品化：`outputs/report.md`、README 定稿、`outputs/demo_script.md`、`outputs/resume_bullets.md`；tag `w4-done` 已打；下一步：GitHub push + 录屏成片
+- 卡点：Git 已装，GitHub 私库还没建（还没 push）；2 分钟录屏成片待录；W4 发现 judge 实际模型标签不一致、若干参考答案口径问题（见 `outputs/w4/improvement_log.md`），已写入 `outputs/report.md` 已知限制
 
 ## 四、环境备忘（这台机器踩过的坑）
 
@@ -49,6 +50,8 @@
 4. 表格空单元格没有占位符 → 「这列是空值」和「没解析出来」无法区分
 5. 页尾脚注没有归属 → 问「名单制行业包括哪几个」，答案其实在脚注 10 里，但和正文断开了
 6. 中文公司名被换行拆开（「贵州茅台酒厂（集团）技 / 术开发有限公司」）→ 按全名搜不到
+7. 评测 judge 实际用 `LLM_MODEL`（qwen-plus），`metrics.json` 标签写的是 qwen-max（W4 发现，未修；前后口径一致所以仍可比）
+8. 参考答案/口径问题：q030 混用母公司 2023 + 合并 2024、q031 91,920 vs 91,840、q035 万元 vs 百万元、q039 千元=万元换算错、q043 题干「金额」口径歧义；另有 q007/q017/q048（W4 发现，已在窗口 5 写入 `outputs/report.md` 的已知限制）
 
 ## 七、面试问答归档（用户明确要求，必须执行）
 
@@ -89,6 +92,5 @@
 | 窗口 1 | W0 选题 + W1 数据管道 | ✅ 已完成 |
 | 窗口 2 | W2 评测集（60 条） | ✅ 已完成 |
 | 窗口 3 | W3 评测体系 | ✅ 已完成（tag `w3-eval`） |
-| 窗口 4 | W4 归因与改进 | ⬜ |
-| 窗口 5 | 作品化（报告 / README / 录屏） | ⬜ |
-
+| 窗口 4 | W4 归因与改进 | ✅ 已完成（改后指标在 `outputs/w4/`，基线未覆盖） |
+| 窗口 5 | 作品化（报告 / README / 录屏脚本 / 简历） | ✅ 已完成（tag `w4-done`） |

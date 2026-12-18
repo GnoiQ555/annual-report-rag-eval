@@ -20,7 +20,7 @@ vector_store/
 __pycache__/
 *.pyc
 *.log
-# 评测产物（报告 md 和 eval_set 要进库）
+# 评测产物（报告 md、基线 metrics 和 eval_raw 要进库）
 outputs/*.csv
-outputs/metrics.json
+!outputs/eval_raw.csv
 .DS_Store

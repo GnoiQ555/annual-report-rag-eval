@@ -1,0 +1,33 @@
+{
+  "total": 60,
+  "distribution": {
+    "retrieval": 20,
+    "generation": 1,
+    "missing_kb": 0,
+    "parsing": 1,
+    "none": 38
+  },
+  "share_of_60": {
+    "retrieval": 0.3333,
+    "generation": 0.0167,
+    "missing_kb": 0.0,
+    "parsing": 0.0167,
+    "none": 0.6333
+  },
+  "system_errors_only": {
+    "count": 22,
+    "retrieval": 20,
+    "generation": 1,
+    "parsing": 1,
+    "missing_kb": 0
+  },
+  "notes": {
+    "none": "38 条 = 实际答对 35 条 + 3 条非链路错误（q007 参考答案被切分截断、q017 金标日期错、q048 题干口径错）",
+    "judge_noise": "q005 被 judge 判对但单位答错，记 generation；q009 被 judge 判对但检索失败答成未提及，记 retrieval",
+    "examples": {
+      "retrieval": ["q009", "q010", "q014", "q024", "q026-q040", "q045"],
+      "generation": ["q005"],
+      "parsing": ["q043"]
+    }
+  }
+}

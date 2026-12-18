@@ -1,0 +1,86 @@
+{
+  "stage": "W3",
+  "label": "baseline（改前）",
+  "frozen": true,
+  "generated_at": "2026-12-13T22:57:03+08:00",
+  "note": "基线数据：这是改进前的第一次全量评测结果，不得覆盖或重算。",
+  "scored_by": "llm_judge:qwen-max",
+  "dataset": {
+    "path": "data\\eval_set.jsonl",
+    "total": 60,
+    "by_type": {
+      "boundary": 10,
+      "fact": 25,
+      "longtail": 10,
+      "synthesis": 15
+    },
+    "human_authored": 20
+  },
+  "metrics": {
+    "accuracy": 0.6167,
+    "accuracy_definition": "(完全对 2 分条数 + 0.5 × 部分对 1 分条数) / 总条数",
+    "accuracy_counts": {
+      "2": 37,
+      "1": 0,
+      "0": 23
+    },
+    "hallucination_rate": 0.05,
+    "hallucination_definition": "faithfulness=0 的条数 / 总条数",
+    "faithfulness_guard": "judge 判 0 时再做数字级校验：答案里的数字全能在 top-5 原文找到、或纯拒答，则改判 1",
+    "refusal_correct_rate": 1.0,
+    "refusal_definition": "边界题中 refusal_correct=1 的条数 / 边界题总数（10 条）",
+    "recall_at5": 0.52,
+    "recall_definition": "source_chunk 命中 top-5 的条数 / 有 source_chunks 的条数（50 条）",
+    "recall_hits": 26,
+    "p95_latency_ms": 8073.1,
+    "avg_latency_ms": 3706.2,
+    "cost_per_query_yuan": 0.00139833,
+    "cost_total_yuan": 0.0839,
+    "avg_input_tokens": 1454.2,
+    "avg_output_tokens": 117.5,
+    "cost_note": "按 qwen-plus 官方价估算：输入 0.8 元/百万 token，输出 2.0 元/百万 token；不含 embedding（本地免费）与 judge 调用。"
+  },
+  "by_type": {
+    "boundary": {
+      "count": 10,
+      "accuracy": 1.0,
+      "faithfulness_rate": 1.0,
+      "recall_at5": null,
+      "avg_latency_ms": 1388.1
+    },
+    "fact": {
+      "count": 25,
+      "accuracy": 0.8,
+      "faithfulness_rate": 0.92,
+      "recall_at5": 0.68,
+      "avg_latency_ms": 5046.1
+    },
+    "longtail": {
+      "count": 10,
+      "accuracy": 0.7,
+      "faithfulness_rate": 0.9,
+      "recall_at5": 0.7,
+      "avg_latency_ms": 5157.5
+    },
+    "synthesis": {
+      "count": 15,
+      "accuracy": 0.0,
+      "faithfulness_rate": 1.0,
+      "recall_at5": 0.1333,
+      "avg_latency_ms": 2050.7
+    }
+  },
+  "config": {
+    "vector_backend": "numpy",
+    "embedding_model": "Xenova/bge-small-zh-v1.5",
+    "chunk_size": 500,
+    "chunk_overlap": 50,
+    "top_k": 5,
+    "temperature": 0.0,
+    "llm_provider": "qwen",
+    "llm_model": "qwen-plus",
+    "judge_model": "qwen-max",
+    "judge_prompt_version": "v3"
+  },
+  "errors": 0
+}

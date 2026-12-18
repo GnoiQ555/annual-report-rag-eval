@@ -18,8 +18,8 @@
 - [x] 失败 PDF 处理完（失败数：0 份，最终成功：50 份）
 - [x] `src/clean.py`：去页眉页脚、合并断行、统一标点；表格行单独保护
 - [x] `src/dedup.py`：精确哈希 + MinHash，输出重复率 **6.2%**（精确 121 页 + 近似 742 页）
-- [x] `src/chunk.py`：切分 500/50，产出 chunks **30,150** 条，平均 428 字
-- [x] 元数据齐全（30,150 条全部有 doc_id / page / section / file_name，章节覆盖率 100%）
+- [x] `src/chunk.py`：切分 500/50，正文 30,150 条；表格合并后总计 **50,912 个 chunk**（正文 30,150 + 表格 20,762），平均 465.6 字（`chunk_report.json`）
+- [x] 元数据齐全（50,912 条全部有 doc_id / page / section / file_name，章节覆盖率 100%）
 - [x] `src/index.py`：写入向量库，检索验证能召回
 - [x] `pipeline.py` 分段全跑通（`--skip-index` 数据段 + `--only index` 入库段），待一次连续跑全流程确认
 - [ ] 打 tag `w1-pipeline`（需要先装 git）
@@ -53,14 +53,15 @@
 
 ## W4 归因与作品化
 
-- [ ] 逐条填 `error_layer`，统计分布：retrieval __ / generation __ / missing_kb __ / parsing __
-- [ ] 针对占比最高的 3 类各做一次修复（改切分/改 prompt/补解析）
-- [ ] 复测，记录改后指标：准确率 ____% → ____%
-- [ ] `outputs/report.md` 一页报告写完
-- [ ] README 补架构图 + 三个指标 + 踩坑记录
-- [ ] 录 2 分钟视频（能答 / 该拒答 / 一次归因展示）
-- [ ] 简历三行写好并替换真实数字
-- [ ] 打 tag `w4-done`
+- [x] 逐条填 `error_layer`，统计分布：retrieval **20** / generation **1** / missing_kb **0** / parsing **1** / none **38**（逐条见 `outputs/w4/attribution.csv`）
+- [x] 针对占比最高的 3 类各做一次修复：retrieval（多年度过滤 + 向量/BM25 混合检索）、generation（prompt v3）、parsing（续表补表头）（`src/retrieve.py` / `src/answer.py` / `src/table_fix.py`）
+- [x] 复测，记录改后指标：准确率 **61.7% → 75.0%**，召回@5 **52% → 74%**，幻觉 **5% → 15%**，P95 **8073.1 → 1861.7ms**（产物 `outputs/w4/metrics.json`，基线未覆盖）
+- [x] 记录已知限制：judge 标签 bug、q030/q031/q035/q039/q043 等参考答案口径问题、q050 回归（见 `outputs/w4/improvement_log.md`）
+- [x] `outputs/report.md` 一页报告写完（含测试集构成、四维分数、归因分布、改前后对比、已知限制）
+- [x] README 补架构图 + 三个指标 + 踩坑记录（定稿）
+- [ ] 录 2 分钟视频（能答 / 该拒答 / 一次归因展示）—— 脚本已写 `outputs/demo_script.md`，成片待录
+- [x] 简历三行写好并替换真实数字（`outputs/resume_bullets.md`，同步 PLAN.md）
+- [x] 打 tag `w4-done`
 
 ## 每周复盘（各写三行）
 
@@ -69,4 +70,4 @@
 | W1 | 50 份年报解析入库，30,150 个 chunk，重复率 6.2% | Chroma 的 Rust 后端打不开本地 sqlite，加了 numpy 降级；DeepSeek Key 还没申请 | 先要 Key，再批量造评测集 |
 | W2 | | | |
 | W3 | | | |
-| W4 | | | |
+| W4 | 归因 60 条：retrieval 20 / generation 1 / parsing 1 / none 38；改后 准确率 75.0%、召回@5 74%、P95 1861.7ms | 幻觉率 5%→15%；judge 标签和几条参考答案口径不一致使复测数字带噪声 | 窗口 5 作品化：把幻觉/参考问题写成已知限制，不改代码 |

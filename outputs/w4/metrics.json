@@ -1,0 +1,89 @@
+{
+  "stage": "W4",
+  "label": "after fix",
+  "frozen": false,
+  "generated_at": "2026-12-18T14:22:29+08:00",
+  "note": "W4 复测（改后）：多年度过滤 + 向量/BM25 混合检索 + 表格续表补表头 + prompt v3。基线见 outputs/metrics.json，未覆盖。",
+  "scored_by": "llm_judge:qwen-max",
+  "dataset": {
+    "path": "data\\eval_set.jsonl",
+    "total": 60,
+    "by_type": {
+      "boundary": 10,
+      "fact": 25,
+      "longtail": 10,
+      "synthesis": 15
+    },
+    "human_authored": 20
+  },
+  "metrics": {
+    "accuracy": 0.75,
+    "accuracy_definition": "(完全对 2 分条数 + 0.5 × 部分对 1 分条数) / 总条数",
+    "accuracy_counts": {
+      "2": 45,
+      "1": 0,
+      "0": 15
+    },
+    "hallucination_rate": 0.15,
+    "hallucination_definition": "faithfulness=0 的条数 / 总条数",
+    "faithfulness_guard": "judge 判 0 时再做数字级校验：答案里的数字全能在 top-5 原文找到、或纯拒答，则改判 1",
+    "refusal_correct_rate": 1.0,
+    "refusal_definition": "边界题中 refusal_correct=1 的条数 / 边界题总数（10 条）",
+    "recall_at5": 0.74,
+    "recall_definition": "source_chunk 命中 top-5 的条数 / 有 source_chunks 的条数（50 条）",
+    "recall_hits": 37,
+    "p95_latency_ms": 1861.7,
+    "avg_latency_ms": 1400.4,
+    "cost_per_query_yuan": 0.0018238,
+    "cost_total_yuan": 0.109428,
+    "avg_input_tokens": 2201.6,
+    "avg_output_tokens": 31.3,
+    "cost_note": "按 qwen-plus 官方价估算：输入 0.8 元/百万 token，输出 2.0 元/百万 token；不含 embedding（本地免费）与 judge 调用。"
+  },
+  "by_type": {
+    "boundary": {
+      "count": 10,
+      "accuracy": 1.0,
+      "faithfulness_rate": 1.0,
+      "recall_at5": null,
+      "avg_latency_ms": 963.0
+    },
+    "fact": {
+      "count": 25,
+      "accuracy": 0.88,
+      "faithfulness_rate": 0.96,
+      "recall_at5": 0.96,
+      "avg_latency_ms": 1550.9
+    },
+    "longtail": {
+      "count": 10,
+      "accuracy": 0.6,
+      "faithfulness_rate": 0.8,
+      "recall_at5": 0.7,
+      "avg_latency_ms": 1503.8
+    },
+    "synthesis": {
+      "count": 15,
+      "accuracy": 0.4667,
+      "faithfulness_rate": 0.6,
+      "recall_at5": 0.4,
+      "avg_latency_ms": 1372.1
+    }
+  },
+  "config": {
+    "vector_backend": "numpy",
+    "embedding_model": "Xenova/bge-small-zh-v1.5",
+    "chunk_size": 500,
+    "chunk_overlap": 50,
+    "top_k": 5,
+    "temperature": 0.0,
+    "llm_provider": "qwen",
+    "llm_model": "qwen-plus",
+    "judge_model": "qwen-max",
+    "judge_prompt_version": "v3"
+  },
+  "errors": 0,
+  "prompt_version": "v3",
+  "judge_model_actual": "qwen-plus",
+  "judge_label_note": "evaluate.py 的 judge_one 实际调用的是 LLM_MODEL；基线 metrics 里 judge_model=qwen-max 是标签和代码不一致。本次复测沿用同一实际 judge，前后可比。"
+}
