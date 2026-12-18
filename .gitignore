@@ -1,0 +1,26 @@
+# 原始 PDF 太大，不进库（用 tools/fetch_reports.py 重新下）
+data/raw/
+# 中间产物全部可以重新生成
+data/processed/text/
+data/processed/clean/
+data/processed/deduped/
+data/processed/tables/
+data/processed/tables_clean/
+data/processed/merged/
+data/processed/*.jsonl
+data/processed/*.json
+# 本地模型和向量库
+data/models/
+chroma_db/
+vector_store/
+# 环境与密钥
+.venv/
+.env
+.idea/
+__pycache__/
+*.pyc
+*.log
+# 评测产物（报告 md 和 eval_set 要进库）
+outputs/*.csv
+outputs/metrics.json
+.DS_Store

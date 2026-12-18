@@ -1,0 +1,4 @@
+{"id":"q001","type":"fact","question":"投标文件的密封要求是什么？","reference_answer":"投标文件应密封包装，封口处加盖投标人公章，并在封套上标明项目名称、投标人名称及'开标时启封'字样。","source_chunks":["doc01_p012_c003"],"doc_ids":["doc01"],"author":"model","notes":""}
+{"id":"q045","type":"synthesis","question":"对比第三章和第五章对验收标准的规定，两者是否存在冲突？","reference_answer":"第三章要求抽样合格率≥95%，第五章要求100%合格，两者标准不一致，第五章更严格。","source_chunks":["doc03_p021_c001","doc03_p045_c002"],"doc_ids":["doc03"],"author":"human","notes":"跨章节综合，模型生成后人工改写"}
+{"id":"q052","type":"boundary","question":"该项目是否规定了质保金的具体退还时间？","reference_answer":"文档未提及。","source_chunks":[],"doc_ids":[],"author":"human","notes":"用于考察拒答能力，全文确实没有相关条款"}
+{"id":"q058","type":"longtail","question":"表 7-3 中，型号 B 类的额定电压是多少？","reference_answer":"表 7-3 显示型号 B 类额定电压为 380V。","source_chunks":["doc07_p033_c004"],"doc_ids":["doc07"],"author":"human","notes":"表格内数字，考察解析质量"}
