@@ -6,7 +6,7 @@
 - **AI 评测工程师**：评测集、打分规则、badcase 归因报告
 - **AI 数据工程**：PDF 解析、清洗去重、切分入库、一条命令跑通的数据管道
 
-**GitHub 仓库（Private）**：[GnoiQ555/annual-report-rag-eval](https://github.com/GnoiQ555/annual-report-rag-eval)
+**GitHub 仓库**：[GnoiQ555/annual-report-rag-eval](https://github.com/GnoiQ555/annual-report-rag-eval)
 
 ## 三个关键数字
 
@@ -40,7 +40,7 @@
 | 一页报告 | `outputs/report.md` |
 | 基线指标（冻结） | `outputs/metrics.json` |
 | 改后指标 + 归因 + 逐条结果 + 改进记录 | `outputs/w4/` |
-| GitHub 仓库（Private） | https://github.com/GnoiQ555/annual-report-rag-eval |
+| GitHub 仓库 | https://github.com/GnoiQ555/annual-report-rag-eval |
 | 2 分钟录屏脚本 | `outputs/demo_script.md`（视频待录） |
 | 简历三行 | `outputs/resume_bullets.md` |
 | 评测集 | `data/eval_set.jsonl` |
@@ -207,7 +207,7 @@ Chroma 1.x 的 Rust 后端在部分 Windows 机器上打不开本地 sqlite（`u
 - [x] 60 条评测集，其中 ≥20 条是人工编写 —— 60 条，人工 20 条
 - [x] 四维分数 + 召回率@5 + P95 延迟 + 单次成本 —— 改后 75.0% / 忠实度 85% / 拒答 100% / 召回@5 74.0%，P95 1861.7ms，0.00182 元/次
 - [x] 有归因分布，有改前改后对比 —— retrieval 20 / generation 1 / parsing 1 / missing_kb 0 / none 38；61.7% → 75.0%
-- [x] GitHub 可访问 —— 私库已建并 push，`main` + tags `w3-eval` / `w4-done` 已上线
+- [x] GitHub 可访问 —— 公开仓库已上线，`main` + tags `w3-eval` / `w4-done`
 - [x] 一页报告 —— `outputs/report.md`
 - [ ] 2 分钟录屏 —— 脚本已写 `outputs/demo_script.md`，成片待录
 

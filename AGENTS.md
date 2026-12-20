@@ -24,8 +24,8 @@
 - W2 ✅ 评测集 60 条（事实 25 / 综合 15 / 长尾 10 / 边界 10，人工 20 条），在 `data/eval_set.jsonl`
 - W3 ✅ 评测体系：`src/evaluate.py` 已跑完 60 条，基线在 `outputs/metrics.json`（准确率 61.7% / 召回@5 52% / 幻觉 5% / 拒答 100%），人工评一致率 94.6%，已打 tag `w3-eval`
 - W4 ✅ 归因与改进：60 条 `error_layer` = retrieval 20 / generation 1 / parsing 1 / missing_kb 0 / none 38；改后 准确率 **75.0%** / 召回@5 **74.0%** / 幻觉 **15.0%** / P95 **1861.7ms**；产物 `outputs/w4/`
-- W5 ✅ 作品化：`outputs/report.md`、README 定稿、`outputs/demo_script.md`、`outputs/resume_bullets.md`；tag `w4-done` 已打；GitHub 私库已 push（main + tags）；下一步：录屏成片
-- 卡点：Git 已装，GitHub 私库已建并 push（Private）；2 分钟录屏成片待录；W4 发现 judge 实际模型标签不一致、若干参考答案口径问题（见 `outputs/w4/improvement_log.md`），已写入 `outputs/report.md` 已知限制
+- W5 ✅ 作品化：`outputs/report.md`、README 定稿、`outputs/demo_script.md`、`outputs/resume_bullets.md`；tag `w4-done` 已打；GitHub 公开仓库已 push（main + tags）；下一步：录屏成片
+- 卡点：Git 已装，GitHub 公开仓库已建并 push（Public）；2 分钟录屏成片待录；W4 发现 judge 实际模型标签不一致、若干参考答案口径问题（见 `outputs/w4/improvement_log.md`），已写入 `outputs/report.md` 已知限制
 
 ## 四、环境备忘（这台机器踩过的坑）
 

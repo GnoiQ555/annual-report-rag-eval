@@ -36,7 +36,7 @@
 | **W2 评测集** | ✅ **60 条**：事实 25 / 综合 15 / 长尾 10 / 边界 10；其中**人工编写 20 条**；`data/eval_set.jsonl` |
 | W3 评测体系 | ✅ 60 条基线已冻结（自动评：准确率 61.7% / 召回@5 52% / 幻觉 5% / 拒答 100%）；人工一致率 94.6%；tag `w3-eval` |
 | **W4 归因与改进** | ✅ 60 条逐条 `error_layer`：retrieval 20 / generation 1 / parsing 1 / missing_kb 0 / none 38；改后复测：准确率 **75.0%** / 召回@5 **74.0%** / 幻觉 **15.0%** / P95 **1861.7ms**；产物在 `outputs/w4/` |
-| **W5 作品化** | ✅ `outputs/report.md`、README 定稿、`outputs/demo_script.md`、`outputs/resume_bullets.md` 已完成；tag `w4-done` 已打；GitHub 私库已 push（main + tags）；录屏成片待录 |
+| **W5 作品化** | ✅ `outputs/report.md`、README 定稿、`outputs/demo_script.md`、`outputs/resume_bullets.md` 已完成；tag `w4-done` 已打；GitHub 公开仓库已 push（main + tags）；录屏成片待录 |
 | 卡点 | 2 分钟录屏成片待录；W4 发现的 judge 标签 bug、参考答案口径问题、q050 回归已写入 `outputs/report.md` 的「已知限制」 |
 
 **W2 的关键经验**（写下来免得重犯）：
@@ -51,7 +51,7 @@
 - prompt 不是越长越好：v2/v4 都比 v3 差；最终用「固定两行输出 + 禁止自纠」的 v3
 - 复测要同时报代价：准确率 61.7%→75.0% 的同时，幻觉率 5%→15%（其中 3 条来自参考口径冲突）
 
-**W4 已收尾（归因与改进）；窗口 5 作品化已完成并打 tag `w4-done`，GitHub 私库已 push（https://github.com/GnoiQ555/annual-report-rag-eval，Private），下一步：录 2 分钟视频。**
+**W4 已收尾（归因与改进）；窗口 5 作品化已完成并打 tag `w4-done`，GitHub 公开仓库已 push（https://github.com/GnoiQ555/annual-report-rag-eval，Public），下一步：录 2 分钟视频。**
 
 ### 环境备忘（这台机器上踩过的坑）
 
@@ -60,14 +60,14 @@
 - Embedding 走本地 `Xenova/bge-small-zh-v1.5` 的 ONNX（25 MB，从 hf-mirror 下到 `data/models/`），全离线、零成本；3 万条向量约 20 分钟
 - 巨潮的年报标题有三种写法（`2022年年度报告` / `2022年度报告` / `2024年报`），抓取脚本里都覆盖了
 - 控制台是 GBK，中文输出会乱码；要看中文结果就写进 UTF-8 文件再读
-- 本机 DNS 把 `github.com` 解析到连不上的 IP（20.205.243.166）；直连 push 会失败。这次用临时本地代理映射到 140.82.112.3 完成 push，凭据已存进 Git Credential Manager；以后再 push 若失败，临时起个本地代理（或加 hosts 映射）
+- 这台机器曾出现 DNS 把 `github.com` 解析到 20.205.243.166、直连不稳定的情况；push 时若直连失败，可用临时本地代理映射到 140.82.112.3。凭据已存进 Git Credential Manager
 
 ## 四、接手后的第一件事
 
 1. **窗口 5 作品化已完成**：`outputs/report.md`、`README.md`、`outputs/demo_script.md`、`outputs/resume_bullets.md`
-2. tag `w4-done` 已打；GitHub 私库已建并 push（main + tags）；2 分钟录屏成片待录
+2. tag `w4-done` 已打；GitHub 公开仓库已建并 push（main + tags）；2 分钟录屏成片待录
 3. 红线：作品化阶段**没有改管道 / 评测代码、没有重跑评测**；数字以 `outputs/w4/metrics.json` 为准
-4. 工具：Git 2.56.1 已装（`C:\Program Files\Git\cmd\git.exe`）；GitHub 私库已建并 push（Private）；本机直连 GitHub DNS 不通，再次 push 需要临时代理
+4. 工具：Git 2.56.1 已装（`C:\Program Files\Git\cmd\git.exe`）；GitHub 公开仓库已建并 push（Public）；直连 GitHub 不稳定时用临时代理
 
 ### W4 已修 / 仍存在的问题（已写入 `outputs/report.md` 的「已知限制」）
 

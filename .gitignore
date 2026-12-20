@@ -23,4 +23,6 @@ __pycache__/
 # 评测产物（报告 md、基线 metrics 和 eval_raw 要进库）
 outputs/*.csv
 !outputs/eval_raw.csv
+# 个人简历含联系方式，不进公开仓库
+outputs/resume/
 .DS_Store
